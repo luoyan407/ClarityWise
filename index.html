@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClarityWise · AI suggests. You decide.</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="logo">
+<svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+<rect width="36" height="36" rx="10" fill="#116856"/>
+<path d="M8 11h10M8 17h6M8 23l4 4L28 11" stroke="#fff" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="wordmark">Clarity<span>Wise</span><small>AI suggests. You decide.</small></div>
+</div>
+<button id="projects" class="border" aria-label="Open or switch project"><span id="projectName">Open project</span><span aria-hidden="true">⌄</span></button>
+<button id="refresh" class="border" aria-label="Refresh manuscript" title="Reload the saved manuscript and keep matching decisions" disabled><span data-i="refresh"></span><span>Refresh</span></button>
+<div class="spacer"></div><small id="local" class="muted"></small><button id="review" class="border" disabled>Review edits <b id="num">0</b></button></header>
+<div class="layout" id="layout" hidden>
+<aside><div class="summary"><div class="flex"><strong>Review progress</strong><span class="spacer"></span><strong id="pct"></strong></div><div class="track"><div id="bar"></div></div><small id="total"></small></div>
+<button id="find" class="border"><span data-i="search"></span>Find a sentence<span class="spacer"></span><kbd>/</kbd></button>
+<div class="label">Sections</div><nav id="sections"></nav>
+<div class="label" id="figlabel">Figure captions</div><nav id="figs"></nav>
+<div class="foot"><button id="shortcuts"><span data-i="keyboard"></span>Keyboard shortcuts</button></div></aside>
+<main>
+<div id="error" role="alert" hidden></div>
+<section id="workspace" hidden>
+<div id="fileNote" hidden></div>
+<div class="topline"><select id="mobile" aria-label="Section"></select><span id="formatTag"></span><span id="location"></span><span class="spacer"></span>
+<button id="prev" title="Previous sentence (←)" aria-label="Previous sentence" class="square border"><span data-i="left"></span></button>
+<button id="next" title="Next sentence (→)" aria-label="Next sentence" class="square border"><span data-i="right"></span></button></div>
+<div class="flex title"><h1 id="heading"></h1><span class="spacer"></span><button id="diff" class="small" aria-pressed="false"><span class="switch"></span>Show changes</button></div>
+<div id="sub"></div>
+<div class="paper">
+<div class="part original">
+<div class="flex"><span class="label">Original</span><span id="badge"></span><span class="spacer"></span><button id="context" class="small"><span data-i="lines"></span>Context</button></div>
+<div id="orig" class="sentence"></div></div>
+<div class="part suggested"><div class="flex"><span class="label green"><span data-i="pen"></span><span id="suggesttitle">Suggested revision</span></span>
+<span class="spacer"></span><button class="small" id="suggest" title="Generate with Codex or Claude Code, or import suggestions">Get suggestions</button><button id="edit" class="small"><span data-i="edit"></span>Edit</button></div>
+<div id="sugg" class="sentence"></div><div id="why"></div></div>
+<div class="actions"><button class="muted" id="skip">Skip <kbd>S</kbd></button>
+<button id="delete" class="remove" title="Mark this sentence for deletion"><span data-i="trash"></span>Delete sentence</button><span class="spacer"></span>
+<button class="border" id="keep">Keep original <kbd>K</kbd></button>
+<button class="primary" id="accept"><span data-i="check"></span>Adopt revision <kbd>A</kbd></button></div>
+</div>
+<div class="below flex"><button id="source" class="small muted"></button><span class="spacer"></span><button id="undo" class="small" disabled><span data-i="undo"></span>Undo</button></div>
+<div id="help" class="muted">Decisions are saved locally. Apply your edits when you're ready.</div>
+</section>
+</main></div>
+<dialog id="dialog"><div class="flex dialoghead"><h2 id="dtitle"></h2><span class="spacer"></span><button class="square" id="close" aria-label="Close"><span data-i="x"></span></button></div><div id="body"></div><div id="dactions"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
